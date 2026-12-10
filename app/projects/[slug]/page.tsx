@@ -54,7 +54,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     <main id="main-content" className="min-h-screen">
       <Navbar />
       <header className="bg-slate-950 text-white">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[1fr_.85fr] lg:items-center">
+        <div className="mx-auto grid max-w-[1200px] gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[1fr_.85fr] lg:items-center">
           <div>
             <Link
               href="/projects"
@@ -62,14 +62,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             >
               ← All projects
             </Link>
-            <div className="mt-8 flex flex-wrap gap-2 text-xs font-extrabold uppercase tracking-wide text-orange-400">
+            <div className="mt-8 flex flex-wrap gap-2 text-xs font-bold uppercase tracking-wide text-orange-400">
               <span>{project.source}</span>
               <span aria-hidden="true">·</span>
               <span>{project.organisation}</span>
               <span aria-hidden="true">·</span>
               <span>{project.period}</span>
             </div>
-            <h1 className="mt-4 text-4xl font-black tracking-[-0.035em] sm:text-5xl lg:text-6xl">
+            <h1 className="page-title mt-4 font-bold tracking-[-0.035em]">
               {project.title}
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-300">
@@ -89,14 +89,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 <Link
                   key={discipline}
                   href={`/disciplines/${discipline}`}
-                  className="rounded-full border border-white/20 px-3 py-1 text-sm font-semibold text-slate-200 hover:bg-white/10"
+                  className="journal-button rounded-md border border-white/20 px-3 py-1 text-sm font-semibold text-slate-200 hover:bg-white/10 journal-button-light"
                 >
                   {disciplineLabels[discipline]}
                 </Link>
               ))}
             </div>
           </div>
-          <figure className="overflow-hidden rounded-3xl border border-white/15 bg-white">
+          <figure className="overflow-hidden rounded-xl border border-white/15 bg-white">
             <div className="group relative aspect-[16/9]">
               <Image
                 src={project.visual}
@@ -105,12 +105,12 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 priority
                 sizes="(max-width: 1024px) 100vw, 45vw"
                 style={{ objectPosition: project.visualPosition }}
-                className={project.visual.endsWith(".svg") ? "object-contain p-4" : "object-cover"}
+                className={project.visual.endsWith(".svg") ? "object-contain" : "object-cover"}
               />
               {project.video ? (
                 <a
                   href="#demonstration"
-                  className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-2xl border border-white/30 bg-slate-950/85 px-4 py-3 text-left text-sm font-extrabold text-white shadow-xl backdrop-blur transition hover:bg-slate-950"
+                  className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-xl border border-white/30 bg-slate-950/85 px-4 py-3 text-left text-sm font-bold text-white shadow-xl backdrop-blur transition hover:bg-slate-950"
                 >
                   <span>Watch the physical demonstration</span>
                   <span className="font-mono text-xs text-orange-300">
@@ -127,7 +127,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </div>
       </header>
 
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[1fr_18rem]">
+      <div className="mx-auto grid max-w-[1200px] gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[1fr_18rem]">
         <article className="min-w-0 space-y-12">
           <section
             id="project-overview"
@@ -211,10 +211,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                   {project.challenge}
                 </p>
                 {project.highlights ? (
-                  <dl className="mt-7 grid gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 sm:grid-cols-2">
+                  <dl className="mt-7 grid gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 sm:grid-cols-2">
                     {project.highlights.map((item) => (
                       <div key={item.label} className="bg-white p-5">
-                        <dt className="text-xs font-extrabold uppercase tracking-[0.14em] text-orange-700">
+                        <dt className="text-xs font-bold uppercase tracking-[0.14em] text-orange-700">
                           {item.label}
                         </dt>
                         <dd className="mt-2 text-sm font-semibold leading-relaxed text-slate-900">
@@ -249,13 +249,13 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     {project.gallery.map((item, index) => (
                       <figure
                         key={item.src}
-                        className="grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm lg:grid-cols-[1.08fr_.92fr] lg:items-stretch"
+                        className="grid overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm lg:grid-cols-[1.08fr_.92fr] lg:items-stretch"
                       >
                         <div
                           className={`${index % 2 ? "lg:order-2" : ""} border-b border-slate-200 bg-slate-50 p-3 lg:border-b-0 ${index % 2 ? "lg:border-l" : "lg:border-r"}`}
                         >
                           <div
-                            className={`relative overflow-hidden rounded-2xl bg-white ${galleryAspectClasses[item.aspect ?? "wide"]}`}
+                            className={`relative overflow-hidden rounded-xl bg-white ${galleryAspectClasses[item.aspect ?? "wide"]}`}
                           >
                             <a
                               href={item.src}
@@ -281,10 +281,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                         <figcaption
                           className={`${index % 2 ? "lg:order-1" : ""} flex flex-col justify-center p-6 sm:p-8`}
                         >
-                          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-orange-700">
+                          <p className="text-xs font-bold uppercase tracking-[0.18em] text-orange-700">
                             {item.eyebrow}
                           </p>
-                          <h3 className="mt-3 text-2xl font-black tracking-tight text-slate-950">
+                          <h3 className="mt-3 text-2xl font-bold tracking-tight text-slate-950">
                             {item.title}
                           </h3>
                           <p className="mt-4 text-sm leading-relaxed text-slate-700">
@@ -299,7 +299,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                               href={item.src}
                               target="_blank"
                               rel="noreferrer"
-                              className="ml-1 font-extrabold text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-orange-700"
+                              className="ml-1 font-bold text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-orange-700"
                             >
                               Open full size ↗
                             </a>
@@ -316,7 +316,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                   {project.method.map((item, index) => (
                     <li
                       key={item}
-                      className="rounded-2xl border border-slate-200 bg-white p-5"
+                      className="rounded-xl border border-slate-200 bg-white p-5"
                     >
                       <span className="font-mono text-xs font-bold text-orange-700">
                         {String(index + 1).padStart(2, "0")}
@@ -349,9 +349,9 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                   title="Physical demonstration"
                 >
                   <div
-                    className={`grid gap-7 overflow-hidden rounded-3xl bg-slate-950 p-4 text-white sm:p-6 lg:items-center ${project.video.aspect === "landscape" ? "lg:grid-cols-[minmax(25rem,1.15fr)_.85fr]" : "lg:grid-cols-[minmax(17rem,.72fr)_1fr]"}`}
+                    className={`grid gap-7 overflow-hidden rounded-xl bg-slate-950 p-4 text-white sm:p-6 lg:items-center ${project.video.aspect === "landscape" ? "lg:grid-cols-[minmax(25rem,1.15fr)_.85fr]" : "lg:grid-cols-[minmax(17rem,.72fr)_1fr]"}`}
                   >
-                    <div className="overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl">
+                    <div className="overflow-hidden rounded-xl border border-white/15 bg-black shadow-sm">
                       <video
                         controls
                         playsInline
@@ -372,10 +372,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                       </video>
                     </div>
                     <div className="p-2 sm:p-4">
-                      <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-orange-400">
+                      <p className="text-xs font-bold uppercase tracking-[0.18em] text-orange-400">
                         Laboratory evidence · {project.video.duration}
                       </p>
-                      <h3 className="mt-3 text-2xl font-black tracking-tight">
+                      <h3 className="mt-3 text-2xl font-bold tracking-tight">
                         {project.video.title}
                       </h3>
                       <p
@@ -384,7 +384,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                       >
                         {project.video.description}
                       </p>
-                      <p className="mt-6 text-sm font-extrabold text-white">
+                      <p className="mt-6 text-sm font-bold text-white">
                         What this footage shows
                       </p>
                       <ul className="mt-3 space-y-3 text-sm leading-relaxed text-slate-300">
@@ -408,7 +408,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
               <CaseSection number={outcomeNumber} title="Outcome & limits">
                 <BulletList items={project.outcome} />
-                <p className="mt-6 rounded-2xl bg-slate-100 p-5 text-sm leading-relaxed text-slate-700">
+                <p className="mt-6 rounded-xl bg-slate-100 p-5 text-sm leading-relaxed text-slate-700">
                   <strong className="text-slate-950">Learning:</strong>{" "}
                   {project.learning}
                 </p>
@@ -434,8 +434,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </article>
 
         <aside className="lg:sticky lg:top-28 lg:self-start">
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-orange-700">
+          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-orange-700">
               Tools & methods
             </p>
             <nav
@@ -461,7 +461,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               {project.skills.map((skill) => (
                 <li
                   key={skill}
-                  className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700"
+                  className="rounded-md bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700"
                 >
                   {skill}
                 </li>
@@ -469,7 +469,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </ul>
             <Link
               href="/projects"
-              className="mt-7 inline-flex text-sm font-extrabold text-slate-950 hover:text-orange-700"
+              className="mt-7 inline-flex text-sm font-bold text-slate-950 hover:text-orange-700"
             >
               Browse all projects{" "}
               <span className="ml-1" aria-hidden="true">
@@ -498,7 +498,7 @@ function CaseSection({
   return (
     <section id={id} className="scroll-mt-28 border-t border-slate-300 pt-6">
       <p className="font-mono text-xs font-bold text-orange-700">{number}</p>
-      <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-950">
+      <h2 className="section-title mt-2 font-bold tracking-tight text-slate-950">
         {title}
       </h2>
       <div className="mt-5 leading-relaxed text-slate-700">{children}</div>

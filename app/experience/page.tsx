@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-
 import ExxonMobilTraining from "@/components/ui/ExxonMobilTraining";
 import ExperienceTimeline from "@/components/ui/ExperienceTimeline";
 import Footer from "@/components/ui/Footer";
@@ -16,27 +15,36 @@ export default function ExperiencePage() {
   return (
     <main id="main-content" className="min-h-screen">
       <Navbar />
-      <header className="relative overflow-hidden border-b border-slate-800 bg-slate-950 text-white">
-        <Image src="/experience/experience-hero-banner.png" alt="" fill priority sizes="100vw" className="object-cover object-[62%_center] sm:object-contain sm:object-top" />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/15 to-transparent" />
-        <div className="relative mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-10 lg:py-8">
-          <div className="max-w-xl rounded-3xl border border-white/15 bg-slate-950/85 p-5 shadow-2xl backdrop-blur-sm sm:p-6">
-            <p className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white px-4 py-2.5 text-sm font-extrabold text-slate-950 shadow-lg">
-              <span>Imperial Oil</span>
-              <span aria-hidden="true" className="text-slate-300">·</span>
-              <span className="text-[#ed1b24]">ExxonMobil</span>
+      <header className="journal-hero text-white">
+        <div className="mx-auto grid max-w-[1200px] items-center gap-7 px-5 py-8 sm:px-8 sm:py-12 md:grid-cols-[1.4fr_.6fr] md:gap-12">
+          <div>
+            <p className="journal-label journal-label-light">Six industrial placements</p>
+            <h1 className="page-title mt-4">Engineering experience.</h1>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200">
+              Field investigation, maintenance analysis and mechanical design
+              across mining, refining, pulp and paper, metallurgy and manufacturing.
             </p>
-            <p className="mt-5 text-sm font-extrabold uppercase tracking-[0.18em] text-orange-400">Six industrial placements · During university studies</p>
-            <h1 className="mt-3 text-4xl font-black tracking-[-0.04em] sm:text-[2.65rem] sm:leading-[1.04]">Engineering experience shaped by operating assets.</h1>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">Six fixed-term student placements across mining, refining, pulp and paper, metallurgy and manufacturing. From process monitoring and maintenance planning to mechanical design and heavy-equipment reliability, I connect field evidence and engineering analysis with safer work, fewer failures and better use of maintenance resources.</p>
-            <a href="#exxonmobil-training" className="mt-5 inline-flex rounded-full border border-white/25 px-4 py-2.5 text-sm font-extrabold text-white transition hover:border-orange-400 hover:text-orange-300">
-              View ExxonMobil training <span className="ml-2" aria-hidden="true">↓</span>
-            </a>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <a href="#industrial-placements" className="journal-button journal-button-accent">Explore the placements <span aria-hidden="true">↓</span></a>
+              <a href="#exxonmobil-training" className="text-sm font-semibold text-slate-200 underline underline-offset-4 hover:text-orange-200">ExxonMobil training</a>
+            </div>
           </div>
+          <figure>
+            <div className="relative h-36 overflow-hidden rounded-xl border border-white/20 md:h-56">
+              <Image src="/profile/amine-industrial-field.jpg" alt="Amine wearing protective equipment at an industrial site" fill priority sizes="(max-width: 768px) 90vw, 320px" className="object-cover object-[50%_25%]" />
+            </div>
+            <figcaption className="journal-caption mt-2 text-slate-300">Personal field photograph · Imperial Oil</figcaption>
+          </figure>
         </div>
       </header>
-      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-        <ExperienceTimeline />
+      <div className="mx-auto max-w-[1200px] px-5 py-10 sm:px-8 sm:py-14">
+        <section id="industrial-placements" aria-labelledby="placements-title">
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
+            <h2 id="placements-title" className="section-title">Industrial placements</h2>
+            <p className="text-sm text-slate-600">2021–present · During university studies</p>
+          </div>
+          <ExperienceTimeline />
+        </section>
         <ExxonMobilTraining />
       </div>
       <Footer />

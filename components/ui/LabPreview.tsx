@@ -5,7 +5,7 @@ import { observations, fitWeibull, survival } from "@/lib/reliability";
 const fit = fitWeibull(observations);
 const curve = Array.from(
   { length: 81 },
-  (_, i) => `${30 + i * 5},${158 - 130 * survival((i * 15000) / 80, fit)}`,
+  (_, i) => `${30 + i * 5},${(158 - 130 * survival((i * 15000) / 80, fit)).toFixed(3)}`,
 ).join(" ");
 export default function LabPreview() {
   const [age, setAge] = useState(5250);
@@ -15,12 +15,12 @@ export default function LabPreview() {
       aria-labelledby="lab-preview-title"
     >
       <div>
-        <p className="font-mono text-[11px] uppercase tracking-[.14em] text-orange-200">
+        <p className="font-mono text-xs uppercase tracking-[.14em] text-orange-200">
           02 / Interactive engineering investigation
         </p>
         <h2
           id="lab-preview-title"
-          className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl"
+          className="section-title mt-4 font-bold tracking-tight"
         >
           Challenge the maintenance decision.
         </h2>
@@ -29,7 +29,7 @@ export default function LabPreview() {
           the replacement age, then open the lab to question the costs,
           uncertainty and assumptions.
         </p>
-        <p className="mt-3 font-mono text-[10px] uppercase tracking-wider text-orange-200">
+        <p className="mt-3 font-mono text-xs uppercase tracking-wider text-orange-200">
           Synthetic data / No employer records
         </p>
         <Link
@@ -40,7 +40,7 @@ export default function LabPreview() {
         </Link>
       </div>
       <div className="min-w-0 rounded-lg border border-white/20 bg-white/[.04] p-4 sm:p-5">
-        <div className="flex flex-wrap justify-between gap-2 font-mono text-[11px] text-slate-300">
+        <div className="flex flex-wrap justify-between gap-2 font-mono text-xs text-slate-300">
           <span>MODEL SURVIVAL / S(t)</span>
           <output htmlFor="preview-age" className="text-orange-200">
             {Math.round(100 * survival(age, fit))}% at{" "}
@@ -70,10 +70,10 @@ export default function LabPreview() {
             stroke="#ffffff"
             strokeDasharray="4 4"
           />
-          <text x="30" y="181" fill="#cbd5e1" fontSize="11">
+          <text x="30" y="181" fill="#cbd5e1" fontSize="12">
             0 h
           </text>
-          <text x="430" y="181" fill="#cbd5e1" fontSize="11" textAnchor="end">
+          <text x="430" y="181" fill="#cbd5e1" fontSize="12" textAnchor="end">
             15,000 h
           </text>
         </svg>
@@ -90,7 +90,7 @@ export default function LabPreview() {
           onChange={(e) => setAge(Number(e.target.value))}
           className="mt-3 min-h-6 w-full accent-orange-300"
         />
-        <p className="mt-2 text-[11px] leading-relaxed text-slate-400">
+        <p className="mt-2 text-xs leading-relaxed text-slate-400">
           A modelled probability, not a measured fleet result.
         </p>
       </div>

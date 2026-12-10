@@ -6,17 +6,15 @@ import EvidenceShelf, {
 } from "@/components/ui/EvidenceShelf";
 import Footer from "@/components/ui/Footer";
 import HeroHeader from "@/components/ui/HeroHeader";
+import EngineeringPathways from "@/components/ui/EngineeringPathways";
 import LabPreview from "@/components/ui/LabPreview";
 import Navbar from "@/components/ui/Navbar";
 import ArtefactStrip from "@/components/ui/ArtefactStrip";
 import { projects } from "@/data/projects";
 const featuredSlugs = [
   "maintenance-item-life-data-pipeline",
-  "dozer-fleet-rcm",
   "cbm-pm-route-improvement",
   "modular-production-cell-automation",
-  "terminal-brownfield-modifications",
-  "tracked-vehicle-dual-mcu-control",
 ];
 export default function Home() {
   const selected: EvidenceCard[] = featuredSlugs.flatMap((slug) => {
@@ -58,9 +56,9 @@ export default function Home() {
               </p>
               <h2
                 id="featured-title"
-                className="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl"
+                className="section-title mt-3 font-bold tracking-tight text-slate-950"
               >
-                The work behind the decisions.
+                Selected engineering work.
               </h2>
             </div>
             <Link
@@ -72,6 +70,7 @@ export default function Home() {
           </div>
           <EvidenceShelf projects={selected} />
         </section>
+        <EngineeringPathways />
         <ArtefactStrip />
         <LabPreview />
         <CompanyLogoStrip />
@@ -83,7 +82,7 @@ export default function Home() {
             <p className="journal-label">03 / How I work</p>
             <h2
               id="approach-title"
-              className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl"
+              className="section-title mt-3 font-bold tracking-tight"
             >
               Start with the machine.
               <br />
@@ -163,7 +162,7 @@ export default function Home() {
             <p className="journal-label">04 / The person behind the work</p>
             <h2
               id="person-title"
-              className="mt-3 text-3xl font-bold tracking-tight"
+              className="section-title mt-3 font-bold tracking-tight"
             >
               An industrial placement. A laboratory. A team to lead.
             </h2>
@@ -190,7 +189,7 @@ export default function Home() {
           </p>
           <h2
             id="contact-title"
-            className="mt-4 max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl"
+            className="section-title mt-4 max-w-3xl font-bold tracking-tight"
           >
             Let’s talk about the engineering your team needs.
           </h2>
@@ -199,7 +198,7 @@ export default function Home() {
             and the UK. Let’s discuss the equipment and maintenance problems your
             team is working on.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="journal-actions mt-6">
             <a
               href="mailto:aminecana@hotmail.com"
               className="journal-button journal-button-accent"
@@ -208,13 +207,13 @@ export default function Home() {
             </a>
             <Link
               href="/about#contact"
-              className="journal-button border border-white/40 hover:bg-white/10"
+              className="journal-button border border-white/40 hover:bg-white/10 journal-button-light"
             >
               Contact details
             </Link>
             <a
               href="/resume.pdf" download="Amine_Rhammi_Engineering_CV.pdf"
-              className="journal-button border border-white/40 hover:bg-white/10"
+              className="journal-button border border-white/40 hover:bg-white/10 journal-button-light"
             >
               Download CV
             </a>
