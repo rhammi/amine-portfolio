@@ -3,9 +3,9 @@ import Link from "next/link";
 export default function Footer() {
   return (
     <footer className="border-t border-slate-200 bg-white">
-      <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:px-8 md:grid-cols-[1fr_auto] md:items-end">
+      <div className="mx-auto grid max-w-[1200px] gap-8 px-5 py-10 sm:px-8 md:grid-cols-[1fr_auto] md:items-end">
         <div>
-          <p className="font-extrabold text-slate-950">Amine Rhammi</p>
+          <p className="font-bold text-slate-950">Amine Rhammi</p>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-600">Mechanical engineering student focused on reliability, maintenance and mechanical systems, with a mechatronics foundation. Open to opportunities in Canada and the UK.</p>
         </div>
         <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-slate-700">

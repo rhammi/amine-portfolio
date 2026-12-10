@@ -79,10 +79,10 @@ export default function ReliabilityLab() {
   return (
     <div className="space-y-10">
       <section
-        className="rounded-3xl border border-orange-200 bg-orange-50 p-5 sm:p-7"
+        className="rounded-xl border border-orange-200 bg-orange-50 p-5 sm:p-7"
         aria-label="Demonstration disclaimer"
       >
-        <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-orange-800">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-orange-800">
           Synthetic data · educational engineering demonstration
         </p>
         <p className="mt-3 text-sm leading-relaxed text-slate-800">
@@ -94,13 +94,13 @@ export default function ReliabilityLab() {
         </p>
       </section>
 
-      <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-5">
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-orange-700">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-orange-700">
               01 / Validate the history
             </p>
-            <h2 className="mt-3 text-2xl font-black text-slate-950 sm:text-3xl">
+            <h2 className="section-title mt-3 font-bold text-slate-950">
               A replacement is not always a failure.
             </h2>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-700">
@@ -112,7 +112,7 @@ export default function ReliabilityLab() {
           <a
             href="/lab/synthetic-component-history.csv"
             download
-            className="rounded-full border border-slate-300 px-4 py-2.5 text-sm font-bold text-slate-900 hover:border-orange-600"
+            className="journal-button rounded-md border border-slate-300 px-4 py-2.5 text-sm font-bold text-slate-900 hover:border-orange-600 journal-button-outline"
           >
             Download fictional CSV ↓
           </a>
@@ -124,15 +124,15 @@ export default function ReliabilityLab() {
             ["Right censored", String(fit.suspended)],
             ["Fitted β", number(fit.beta, 2)],
           ].map(([label, value]) => (
-            <div key={label} className="rounded-2xl bg-slate-100 p-4">
+            <div key={label} className="rounded-xl bg-slate-100 p-4">
               <dt className="text-xs font-bold text-slate-600">{label}</dt>
-              <dd className="mt-2 text-2xl font-black text-slate-950">
+              <dd className="mt-2 text-2xl font-bold text-slate-950">
                 {value}
               </dd>
             </div>
           ))}
         </dl>
-        <details className="mt-6 rounded-2xl border border-slate-200 p-4">
+        <details className="mt-6 rounded-xl border border-slate-200 p-4">
           <summary className="cursor-pointer font-bold text-slate-950">
             Inspect all 24 fictional observations
           </summary>
@@ -161,11 +161,11 @@ export default function ReliabilityLab() {
         </details>
       </section>
 
-      <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
-        <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-orange-700">
+      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-orange-700">
           02 / Fit and inspect the model
         </p>
-        <h2 className="mt-3 text-2xl font-black text-slate-950 sm:text-3xl">
+        <h2 className="section-title mt-3 font-bold text-slate-950">
           Two-parameter Weibull, right-censored likelihood.
         </h2>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-700">
@@ -188,15 +188,15 @@ export default function ReliabilityLab() {
             ["B10 model life", number(b10) + " h"],
             ["B50 model life", number(b50) + " h"],
           ].map(([label, value]) => (
-            <div key={label} className="rounded-2xl bg-slate-100 p-4">
+            <div key={label} className="rounded-xl bg-slate-100 p-4">
               <dt className="text-xs font-bold text-slate-600">{label}</dt>
-              <dd className="mt-2 text-xl font-black text-slate-950">
+              <dd className="mt-2 text-xl font-bold text-slate-950">
                 {value}
               </dd>
             </div>
           ))}
         </dl>
-        <div className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-3 sm:p-5">
+        <div className="mt-8 overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-3 sm:p-5">
           <svg
             viewBox="0 0 640 250"
             role="img"
@@ -288,11 +288,11 @@ export default function ReliabilityLab() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
-        <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-orange-700">
+      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-orange-700">
           03 / Challenge the maintenance decision
         </p>
-        <h2 className="mt-3 text-2xl font-black text-slate-950 sm:text-3xl">
+        <h2 className="section-title mt-3 font-bold text-slate-950">
           Change the assumptions. Change the answer.
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-slate-700">
@@ -361,27 +361,27 @@ export default function ReliabilityLab() {
             ))}
           </div>
           <div className="grid gap-3">
-            <div className="rounded-2xl bg-slate-100 p-5">
+            <div className="rounded-xl bg-slate-100 p-5">
               <p className="text-xs font-bold uppercase tracking-wide text-slate-600">
                 Run to failure · £ / 1,000 h
               </p>
-              <p className="mt-2 text-3xl font-black tabular-nums text-slate-950">
+              <p className="mt-2 text-3xl font-bold tabular-nums text-slate-950">
                 {money(reactiveRate)}
               </p>
             </div>
-            <div className="rounded-2xl bg-slate-100 p-5">
+            <div className="rounded-xl bg-slate-100 p-5">
               <p className="text-xs font-bold uppercase tracking-wide text-slate-600">
                 Age replacement · £ / 1,000 h
               </p>
-              <p className="mt-2 text-3xl font-black tabular-nums text-slate-950">
+              <p className="mt-2 text-3xl font-bold tabular-nums text-slate-950">
                 {money(plannedRate)}
               </p>
             </div>
-            <div className="rounded-2xl border border-orange-200 bg-orange-50 p-5">
+            <div className="rounded-xl border border-orange-200 bg-orange-50 p-5">
               <p className="text-xs font-bold uppercase tracking-wide text-orange-800">
                 Illustrative comparison
               </p>
-              <p className="mt-2 text-2xl font-black text-slate-950">
+              <p className="mt-2 text-2xl font-bold text-slate-950">
                 {preventiveBetter
                   ? number(Math.abs(difference), 1) + "% lower modelled cost"
                   : number(Math.abs(difference), 1) + "% higher modelled cost"}
@@ -405,11 +405,11 @@ export default function ReliabilityLab() {
           Reset fictional assumptions
         </button>
         <div
-          className="mt-7 rounded-2xl border border-slate-200 p-5"
+          className="mt-7 rounded-xl border border-slate-200 p-5"
           role="status"
           aria-live="polite"
         >
-          <h3 className="text-lg font-black text-slate-950">
+          <h3 className="text-lg font-bold text-slate-950">
             Engineering interpretation
           </h3>
           <p className="mt-3 text-sm leading-relaxed text-slate-700">
@@ -434,13 +434,13 @@ export default function ReliabilityLab() {
       </section>
 
       <section
-        className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-8"
+        className="rounded-xl border border-slate-200 bg-white p-5 sm:p-8"
         aria-labelledby="sensitivity-title"
       >
         <p className="journal-label">04 / Cost sensitivity</p>
         <h2
           id="sensitivity-title"
-          className="mt-3 text-2xl font-black text-slate-950"
+          className="mt-3 text-2xl font-bold text-slate-950"
         >
           Would a different cost estimate reverse the choice?
         </h2>
@@ -537,11 +537,11 @@ export default function ReliabilityLab() {
         </details>
       </section>
 
-      <section className="rounded-3xl bg-slate-950 p-6 text-white sm:p-10">
-        <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-orange-400">
+      <section className="rounded-xl bg-slate-950 p-6 text-white sm:p-10">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-orange-400">
           05 / What could make this answer wrong?
         </p>
-        <h2 className="mt-3 text-3xl font-black">
+        <h2 className="section-title mt-3 font-bold">
           The limitations are part of the engineering.
         </h2>
         <ul className="mt-6 list-disc space-y-3 pl-5 text-sm leading-relaxed text-slate-300">
@@ -579,26 +579,26 @@ export default function ReliabilityLab() {
           <a
             href="/lab/synthetic-component-history.csv"
             download
-            className="rounded-full bg-white px-5 py-3 text-sm font-extrabold text-slate-950 hover:bg-slate-100"
+            className="journal-button rounded-md bg-white px-5 py-3 text-sm font-bold text-slate-950 hover:bg-slate-100 journal-button-outline"
           >
             Download synthetic evidence
           </a>
           <a
             href="/lab/reproduce-weibull.py"
             download
-            className="rounded-full border border-white/35 px-5 py-3 text-sm font-bold text-white hover:bg-white/10"
+            className="journal-button rounded-md border border-white/35 px-5 py-3 text-sm font-bold text-white hover:bg-white/10 journal-button-light"
           >
             Download reproduction script
           </a>
           <Link
             href="/for/reliability"
-            className="rounded-full border border-white/35 px-5 py-3 text-sm font-bold text-white hover:bg-white/10"
+            className="journal-button rounded-md border border-white/35 px-5 py-3 text-sm font-bold text-white hover:bg-white/10 journal-button-light"
           >
             Reliability role evidence
           </Link>
           <Link
             href="/about#contact"
-            className="rounded-full border border-white/35 px-5 py-3 text-sm font-bold text-white hover:bg-white/10"
+            className="journal-button rounded-md border border-white/35 px-5 py-3 text-sm font-bold text-white hover:bg-white/10 journal-button-light"
           >
             Challenge the approach with me
           </Link>

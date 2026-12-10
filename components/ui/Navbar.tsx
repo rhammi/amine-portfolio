@@ -49,12 +49,12 @@ export default function Navbar() {
       >
         Skip to content
       </a>
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 sm:px-8">
+      <div className="mx-auto flex max-w-[1200px] items-center justify-between px-5 py-3 sm:px-8">
         <Link
           href="/"
-          className="group inline-flex items-center gap-3 text-base font-extrabold tracking-tight text-slate-950 sm:text-lg"
+          className="group inline-flex items-center gap-3 text-base font-bold tracking-tight text-slate-950 sm:text-lg"
         >
-          <span className="grid h-9 w-9 place-items-center rounded-md bg-orange-700 text-xs font-black text-white">
+          <span className="grid h-9 w-9 place-items-center rounded-md bg-orange-700 text-xs font-bold text-white">
             AR
           </span>
           <span>Amine Rhammi</span>
@@ -75,8 +75,8 @@ export default function Navbar() {
                 href={link.href}
                 className={
                   active
-                    ? "rounded-full bg-slate-950 px-3 py-2 text-white"
-                    : "rounded-full px-3 py-2 hover:bg-slate-100 hover:text-slate-950"
+                    ? "inline-flex min-h-11 items-center rounded-md bg-slate-950 px-3 py-2 text-white"
+                    : "inline-flex min-h-11 items-center rounded-md px-3 py-2 hover:bg-slate-100 hover:text-slate-950"
                 }
               >
                 {link.label}
@@ -86,19 +86,21 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <div className="hidden sm:block">
           <a
             href="/resume.pdf" download="Amine_Rhammi_Engineering_CV.pdf"
-            className="hidden rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-950 hover:border-slate-950 sm:inline-flex"
+            className="journal-button journal-button-outline"
           >
             Download CV
           </a>
+          </div>
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation();
               setMobileOpen((v) => !v);
             }}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-900 xl:hidden"
+            className="min-h-11 rounded-md border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-900 xl:hidden"
             aria-label="Toggle navigation"
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
@@ -122,7 +124,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-2 hover:bg-slate-100"
+                className="flex min-h-11 items-center rounded-md px-3 py-2 hover:bg-slate-100"
               >
                 {link.label}
               </Link>

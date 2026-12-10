@@ -88,7 +88,7 @@ export default function LifesavingPage() {
         <div className="relative z-10 mx-auto flex h-full max-w-5xl items-center px-6">
           <div className="max-w-3xl text-white">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-white/85">Lifesaving</p>
-            <h1 className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">
+            <h1 className="page-title mt-2 font-bold tracking-tight">
               Aquatics Certification &amp; Instruction
             </h1>
             <p className="mt-3 text-lg text-white/90">
@@ -106,11 +106,11 @@ export default function LifesavingPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 py-10">
+      <div className="mx-auto max-w-[1200px] px-6 py-10">
         <div className="grid grid-cols-1 gap-8 xl:grid-cols-12">
           {/* Left column */}
           <div className="space-y-8 xl:col-span-8">
-            <section className="rounded-3xl border bg-white p-6 shadow-sm">
+            <section className="rounded-xl border bg-white p-6 shadow-sm">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="space-y-2">
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Current role</p>
@@ -138,12 +138,12 @@ export default function LifesavingPage() {
               </div>
             </section>
 
-            <section className="rounded-3xl border bg-white p-6 shadow-sm">
+            <section className="rounded-xl border bg-white p-6 shadow-sm">
               <h3 className="text-xl font-semibold text-slate-900">Professional Experience</h3>
 
               <div className="mt-4 grid gap-4 md:grid-cols-2">
                 {experience.map((item) => (
-                  <div key={item.title} className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
+                  <div key={item.title} className="rounded-xl border border-slate-200 bg-slate-50/80 p-4">
                     <p className="text-sm font-semibold text-slate-700">{item.title}</p>
                     <ul className="mt-2 space-y-1 text-sm text-slate-800">
                       {item.roles.map((r) => (
@@ -155,11 +155,11 @@ export default function LifesavingPage() {
               </div>
             </section>
 
-            <section className="rounded-3xl border bg-white p-6 shadow-sm">
+            <section className="rounded-xl border bg-white p-6 shadow-sm">
               <h3 className="text-xl font-semibold text-slate-900">Lifesaving Moments</h3>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 {gallery.map((src) => (
-                  <div key={src} className="relative h-56 overflow-hidden rounded-2xl border border-slate-200">
+                  <div key={src} className="relative h-56 overflow-hidden rounded-xl border border-slate-200">
                     <Image src={src} alt="Aquatic leadership and lifesaving experience" fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover" />
                   </div>
                 ))}
@@ -170,7 +170,7 @@ export default function LifesavingPage() {
           {/* Right sidebar with photo */}
           <aside className="xl:col-span-4">
             <div className="xl:sticky top-24 space-y-4">
-              <div className="overflow-hidden rounded-3xl border bg-white shadow-sm">
+              <div className="overflow-hidden rounded-xl border bg-white shadow-sm">
                 <Image
                   src={`${base}/hero-lifeguard.jpg`}
                   alt="Amine on duty as a lifeguard on the beach"
@@ -179,7 +179,7 @@ export default function LifesavingPage() {
                   className="h-auto w-full object-cover"
                 />
               </div>
-              <div className="space-y-3 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm">
+              <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
                 <div className="flex items-center justify-between">
                   <h3 className="text-base font-semibold text-slate-900">Certification badges</h3>
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Lifesaving Society</p>
@@ -195,7 +195,7 @@ export default function LifesavingPage() {
                   ].map((badge) => (
                     <div
                       key={badge.src}
-                      className="flex items-center justify-center rounded-2xl border border-slate-200 bg-slate-50/70 p-2"
+                      className="flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50/70 p-2"
                     >
                       <Image
                         src={badge.src}

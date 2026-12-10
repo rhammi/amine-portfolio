@@ -84,84 +84,74 @@ const thinkingPillars = [
   },
 ];
 
+const selectedSlugs = ["maintenance-item-life-data-pipeline", "cbm-pm-route-improvement", "modular-production-cell-automation"];
+
 export default function ProjectsPage() {
+  const selected = selectedSlugs.flatMap((slug) => projects.find((p) => p.slug === slug) ?? []);
   return (
     <main id="main-content" className="min-h-screen">
       <Navbar />
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
-          <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-orange-700">Project portfolio</p>
-          <h1 className="mt-4 max-w-5xl text-5xl font-black tracking-[-0.04em] text-slate-950 sm:text-6xl">Engineering thinking, made visible.</h1>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-700">These case studies show the work between a problem statement and a result: technical drawings and models, practical design choices, physical prototypes, testing and iteration. Ownership and evidence limits remain explicit.</p>
-          <nav aria-label="Project disciplines" className="mt-8 flex flex-wrap gap-2">
-            <a href="#engineering-thinking" className="rounded-full bg-slate-950 px-4 py-2 text-sm font-bold text-white hover:bg-orange-700">How I think</a>
-            {groups.map((group) => <a key={group.slug} href={`#${group.slug}`} className="rounded-full border border-slate-300 px-4 py-2 text-sm font-bold text-slate-800 hover:border-orange-500 hover:text-orange-700">{disciplineLabels[group.slug]}</a>)}
+        <div className="mx-auto max-w-[1200px] px-5 py-10 sm:px-8 sm:py-12">
+          <p className="journal-label">Project portfolio</p>
+          <h1 className="page-title mt-4 max-w-[24ch]">Engineering work, made visible.</h1>
+          <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-700">Field investigations, maintenance decisions, mechanical design and working prototypes. Start with three selected cases or explore a discipline.</p>
+          <nav aria-label="Project disciplines" className="mt-6 flex flex-wrap items-center gap-3">
+            {groups.map((group) => <a key={group.slug} href={"#" + group.slug} className="inline-flex min-h-11 items-center rounded-full border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-800 hover:border-orange-700 hover:text-orange-800">{group.slug.charAt(0).toUpperCase() + group.slug.slice(1)}</a>)}
+            <a href="#engineering-thinking" className="inline-flex min-h-11 items-center text-sm font-semibold text-orange-800 underline underline-offset-4">Method ↓</a>
           </nav>
         </div>
       </header>
-
-      <section id="engineering-thinking" aria-labelledby="engineering-thinking-title" className="scroll-mt-24 bg-slate-950 text-white">
-        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
-          <div className="grid gap-8 lg:grid-cols-[.72fr_1.28fr] lg:items-end">
-            <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-orange-400">Design-to-evidence loop</p>
-              <h2 id="engineering-thinking-title" className="mt-4 text-4xl font-black tracking-[-0.035em] sm:text-5xl">How I work through an engineering problem.</h2>
-            </div>
-            <p className="max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">A finished object is only the last frame. The useful evidence is the reasoning chain: what constrained the problem, how the concept was represented, why the implementation was practical, and what the test changed.</p>
+      <div className="mx-auto max-w-[1200px] px-5 py-10 sm:px-8 sm:py-12">
+        <section id="selected-work" aria-labelledby="selected-work-title">
+          <p className="journal-label">Start here</p>
+          <h2 id="selected-work-title" className="section-title mt-3">Three selected projects.</h2>
+          <div className="mt-7 grid gap-x-7 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+            {selected.map((project) => <ProjectCard key={project.slug} project={project} />)}
           </div>
-
-          <ol aria-label="Engineering design and verification loop" className="mt-10 grid overflow-hidden rounded-3xl border border-white/15 bg-white/5 sm:grid-cols-2 lg:grid-cols-5">
-            {engineeringLoop.map((step, index) => (
-              <li key={step.title} className={`relative p-5 ${index ? "border-t border-white/10 sm:border-l sm:border-t-0 lg:border-l" : ""} ${index === 2 ? "sm:border-t lg:border-t-0" : ""} ${index === 4 ? "sm:col-span-2 lg:col-span-1" : ""}`}>
-                <p className="font-mono text-xs font-bold text-orange-400">{step.number}</p>
-                <h3 className="mt-2 text-lg font-black">{step.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-slate-400">{step.detail}</p>
-              </li>
-            ))}
-          </ol>
-
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-            {thinkingPillars.map((pillar) => (
-              <article key={pillar.title} className="rounded-3xl border border-white/15 bg-white p-6 text-slate-950 shadow-2xl sm:p-8">
-                <p className="font-mono text-xs font-bold text-orange-700">{pillar.number}</p>
-                <h3 className="mt-3 text-2xl font-black tracking-tight">{pillar.title}</h3>
-                <p className="mt-4 text-sm leading-relaxed text-slate-700">{pillar.description}</p>
-                <ul className="mt-5 space-y-2 text-sm leading-relaxed text-slate-700">
-                  {pillar.proof.map((item) => <li key={item} className="flex gap-3"><span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-700" /><span>{item}</span></li>)}
-                </ul>
-                <div className="mt-6 border-t border-slate-200 pt-5">
-                  <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-slate-500">Inspect the evidence</p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {pillar.projects.map((project) => <Link key={project.href} href={project.href} className="rounded-full border border-slate-300 px-3 py-2 text-xs font-extrabold text-slate-800 transition hover:border-orange-600 hover:text-orange-700">{project.label} →</Link>)}
+        </section>
+        <div className="mt-14 space-y-14 border-t border-slate-300 pt-10 sm:mt-16 sm:space-y-16">
+          {groups.map((group) => {
+            const items = projects.filter((project) => project.disciplines.includes(group.slug));
+            return (
+              <section id={group.slug} key={group.slug} className="scroll-mt-28">
+                <div className="mb-7 flex flex-wrap items-end justify-between gap-5 border-t border-slate-300 pt-7">
+                  <div>
+                    <p className="journal-label">Explore the collection</p>
+                    <h2 className="section-title mt-3 text-slate-950">{disciplineLabels[group.slug]}</h2>
+                    <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600">{group.description}</p>
                   </div>
+                  <Link href={"/disciplines/" + group.slug} className="inline-flex min-h-11 items-center text-sm font-semibold text-orange-800 underline underline-offset-4">Skills and evidence <span className="ml-2" aria-hidden="true">→</span></Link>
                 </div>
-              </article>
-            ))}
-          </div>
-
-          <p className="mt-8 max-w-4xl border-l-2 border-orange-400 pl-4 text-sm leading-relaxed text-slate-400"><strong className="text-white">Evidence boundary:</strong> confidential employer drawings are replaced by labelled public-safe reconstructions. Academic team work is attributed at team level, and a physical demonstration is not described as a calibrated performance test unless the source evidence supports that claim.</p>
+                <div className="grid gap-x-7 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+                  {items.map((project) => <ProjectCard key={group.slug + "-" + project.slug} project={project} />)}
+                </div>
+              </section>
+            );
+          })}
         </div>
-      </section>
-
-      <div className="mx-auto max-w-7xl space-y-20 px-5 py-16 sm:px-8 sm:py-24">
-        {groups.map((group) => {
-          const items = projects.filter((project) => project.disciplines.includes(group.slug));
-          return (
-            <section id={group.slug} key={group.slug} className="scroll-mt-28">
-              <div className="grid gap-5 border-t border-slate-300 pt-7 md:grid-cols-[.65fr_1.35fr]">
-                <div>
-                  <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-orange-700">Discipline</p>
-                  <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-950">{disciplineLabels[group.slug]}</h2>
-                  <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-600">{group.description}</p>
-                  <Link href={`/disciplines/${group.slug}`} className="mt-5 inline-flex text-sm font-extrabold text-slate-950 hover:text-orange-700">View skills-to-evidence map <span className="ml-1" aria-hidden="true">→</span></Link>
-                </div>
-                <div className="grid gap-6 md:grid-cols-2">
-                  {items.map((project) => <ProjectCard key={`${group.slug}-${project.slug}`} project={project} />)}
-                </div>
+        <section id="engineering-thinking" aria-labelledby="engineering-thinking-title" className="mt-16 scroll-mt-24 border-t border-slate-300 pt-10">
+          <p className="journal-label">Engineering method</p>
+          <h2 id="engineering-thinking-title" className="section-title mt-3">How I work through a problem.</h2>
+          <details className="journal-disclosure mt-6 rounded-xl border border-slate-300 bg-white">
+            <summary className="flex items-center justify-between gap-4 px-5 py-4 text-base font-semibold text-slate-950 sm:px-7"><span>Explore the design and verification process</span></summary>
+            <div className="border-t border-slate-200 p-5 sm:p-7">
+              <p className="max-w-3xl text-base leading-relaxed text-slate-700">The reasoning chain connects the operating constraint, the drawing or model, the implementation choice and the check that follows.</p>
+              <ol aria-label="Engineering design and verification loop" className="mt-7 grid divide-y divide-slate-200 rounded-xl border border-slate-200 sm:grid-cols-2 lg:grid-cols-5 lg:divide-x lg:divide-y-0">
+                {engineeringLoop.map((step) => <li key={step.title} className="p-5"><p className="font-mono text-xs font-semibold text-orange-800">{step.number}</p><h3 className="mt-2 font-bold">{step.title}</h3><p className="mt-2 text-sm leading-relaxed text-slate-600">{step.detail}</p></li>)}
+              </ol>
+              <div className="mt-8 grid gap-x-8 gap-y-7 md:grid-cols-2">
+                {thinkingPillars.map((pillar) => <article key={pillar.title} className="border-t border-slate-200 pt-5">
+                  <h3 className="text-xl font-bold tracking-tight text-slate-950">{pillar.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-700">{pillar.description}</p>
+                  <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600">{pillar.proof.map((item) => <li key={item}>{item}</li>)}</ul>
+                  <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3">{pillar.projects.map((project) => <Link key={project.href} href={project.href} className="text-sm font-semibold text-orange-800 underline underline-offset-4">{project.label} →</Link>)}</div>
+                </article>)}
               </div>
-            </section>
-          );
-        })}
+              <p className="mt-7 border-l-2 border-orange-700 pl-4 text-sm leading-relaxed text-slate-600"><strong className="text-slate-950">Source note:</strong> confidential employer drawings are replaced by labeled public-safe reconstructions. Academic team work is attributed at team level; physical demonstrations are distinguished from calibrated performance tests.</p>
+            </div>
+          </details>
+        </section>
       </div>
       <Footer />
     </main>

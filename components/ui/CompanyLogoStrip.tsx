@@ -14,7 +14,7 @@ export default function CompanyLogoStrip() {
             href={company.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex min-h-16 min-w-36 items-center justify-center rounded-2xl border border-slate-200 bg-white/85 px-5 py-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+            className="group flex min-h-16 min-w-36 items-center justify-center rounded-xl border border-slate-200 bg-white/85 px-5 py-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
             title={`Open ${company.name} website`}
           >
             {company.logo ? (
