@@ -1,0 +1,5 @@
+source_type,fictional_record,fictional_notification_context,illustrative_classification,reason
+Fictional educational reconstruction; not an employer record,DEMO-F1,Functional failure confirmed at the recorded operating age,F · observed failure,An event contributes a failure at its recorded life.
+Fictional educational reconstruction; not an employer record,DEMO-S1,Removed while still serviceable; age at removal is known,S · right censored,The component survived to that age; removal is not counted as failure.
+Fictional educational reconstruction; not an employer record,DEMO-R1,Equipment stopped; component failure and age are unclear,Hold for review,The example does not force an ambiguous notification into F or S.
+Fictional educational reconstruction; not an employer record,DEMO-D1,Two notifications refer to the same component episode,Reconcile before fitting,The example avoids counting one event twice.

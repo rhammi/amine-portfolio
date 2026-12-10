@@ -32,33 +32,34 @@ export default function HeroHeader() {
         <div className="grid items-center gap-8 pb-8 lg:grid-cols-[1.35fr_.75fr] lg:gap-10">
         <div>
           <p className="text-xs font-bold uppercase tracking-[.18em] text-orange-300">
-            Mechanical · Reliability · Mechatronics
+            2027 graduate opportunities · Reliability & maintenance
           </p>
           <h1 className="mt-5 text-[clamp(2.1rem,4vw,3rem)] font-bold leading-[1.06] tracking-[-.045em]">
-            Understanding machines.
+            Final-year mechanical engineering student.
             <br />
             <span className="text-orange-200">
-              Engineering better decisions.
+              Focused on reliability and maintenance.
             </span>
           </h1>
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-200">
-            Six industrial placements. Mechanical Engineering BEng candidate
-            graduating April 2027. Field engineering, equipment reliability,
-            industrial analytics and control systems.
+            Six industrial placements across mining, refining, pulp and paper,
+            metallurgy and manufacturing. BEng expected April 2027. I connect
+            equipment behaviour, maintenance records and practical engineering decisions.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href="#featured-evidence"
+            <Link
+              href="/for/reliability"
               className="journal-button journal-button-accent"
             >
-              Explore my engineering work <span aria-hidden="true">↓</span>
-            </a>
+              View reliability work <span aria-hidden="true">→</span>
+            </Link>
             <a
               href="/resume.pdf" download="Amine_Rhammi_Engineering_CV.pdf"
               className="journal-button border border-white/40 text-white hover:bg-white/10"
             >
               Download CV <span aria-hidden="true">↓</span>
             </a>
+            <a href="mailto:aminecana@hotmail.com?subject=Graduate%20reliability%20opportunity" className="journal-button border border-white/40 text-white hover:bg-white/10">Contact Amine <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <figure className="relative mx-auto w-full max-w-lg lg:max-w-none">

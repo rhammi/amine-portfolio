@@ -6,6 +6,8 @@ import { notFound } from "next/navigation";
 import Footer from "@/components/ui/Footer";
 import Navbar from "@/components/ui/Navbar";
 import { experience } from "@/data/experience";
+import ResultEvidence from "@/components/ui/ResultEvidence";
+import type { ReliabilityResultId } from "@/data/reliability-results";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -24,6 +26,7 @@ export default async function ExperienceDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const item = experience.find((entry) => entry.slug === slug);
   if (!item) notFound();
+  const resultIds: ReliabilityResultId[] = item.slug === "imperial-oil-reliability-2026" ? ["repeat-failures", "pm-changes", "annual-efficiency"] : item.slug === "kruger-wayagamack-2024" ? ["overdue-actions"] : [];
 
   return (
     <main id="main-content" className="min-h-screen">
@@ -37,6 +40,7 @@ export default async function ExperienceDetailPage({ params }: PageProps) {
           <h1 className="mt-4 text-5xl font-black tracking-[-0.04em] sm:text-6xl">{item.company}</h1>
           <p className="mt-5 max-w-4xl text-xl font-bold text-white">{item.title}</p>
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-300"><span>{item.dates}</span><span>{item.location}</span></div>
+          {resultIds.length ? <a href="#reported-results" className="mt-6 inline-flex text-sm font-bold text-orange-200 underline underline-offset-4">Inspect reported result scope ↓</a> : null}
           {item.imageCaption ? <p className="mt-8 text-xs text-slate-400">Background: {item.imageCaption}</p> : null}
         </div>
       </header>
@@ -49,6 +53,7 @@ export default async function ExperienceDetailPage({ params }: PageProps) {
           <div><p className="text-xs font-extrabold uppercase tracking-[0.18em] text-orange-700">Role overview</p><p className="mt-4 text-xl leading-relaxed text-slate-700">{item.summary}</p></div>
         </section>
 
+        {resultIds.length ? <div className="py-10"><ResultEvidence ids={resultIds} /></div> : null}
         <section className="grid gap-8 border-b border-slate-300 py-12 lg:grid-cols-[.55fr_1.45fr]">
           <h2 className="text-3xl font-black tracking-tight text-slate-950">Responsibilities & impact</h2>
           <ul className="grid gap-4">

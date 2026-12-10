@@ -11,7 +11,9 @@ import Navbar from "@/components/ui/Navbar";
 import ArtefactStrip from "@/components/ui/ArtefactStrip";
 import { projects } from "@/data/projects";
 const featuredSlugs = [
+  "maintenance-item-life-data-pipeline",
   "dozer-fleet-rcm",
+  "cbm-pm-route-improvement",
   "modular-production-cell-automation",
   "terminal-brownfield-modifications",
   "tracked-vehicle-dual-mcu-control",
@@ -193,9 +195,9 @@ export default function Home() {
             Let’s talk about the engineering your team needs.
           </h2>
           <p className="mt-4 max-w-3xl leading-relaxed text-slate-300">
-            Seeking graduate and early-career opportunities in the UK. Preparing
-            to relocate in 2027; eligible to apply for the Youth Mobility
-            Scheme.
+            Open to graduate and early-career engineering opportunities in Canada
+            and the UK. Let’s discuss the equipment and maintenance problems your
+            team is working on.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a

@@ -13,6 +13,7 @@ import {
 import { projects } from "@/data/projects";
 import { pathwayVisuals } from "@/data/pathway-visuals";
 import VisualCredit from "@/components/ui/VisualCredit";
+import { reliabilityResults, type ReliabilityResultId } from "@/data/reliability-results";
 
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
@@ -62,6 +63,16 @@ export default async function RecruiterRolePage({ params }: Props) {
             Amine Rhammi · BEng Mechanical Engineering (Mechatronics) · Expected
             April 2027
           </p>
+          {slug === "reliability" ? (
+            <>
+              <p className="mt-4 text-sm leading-relaxed text-slate-300">Open to opportunities in Canada and the UK.</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a href="#role-case-studies" className="journal-button journal-button-accent">Explore two case studies ↓</a>
+                <a href="/resume.pdf" download="Amine_Rhammi_Engineering_CV.pdf" className="journal-button border border-white/40 hover:bg-white/10">Download CV ↓</a>
+                <a href="mailto:aminecana@hotmail.com?subject=Reliability%20engineering%20opportunity" className="journal-button border border-white/40 hover:bg-white/10">Contact Amine ↗</a>
+              </div>
+            </>
+          ) : null}
           </div>
           <figure className="overflow-hidden rounded-xl border border-white/20 bg-[#14243a]">
             <Link href={visual.href} className={`relative block aspect-[4/3] ${visual.diagram ? "bg-white" : ""}`} aria-label={visual.caption}>
@@ -125,21 +136,33 @@ export default async function RecruiterRolePage({ params }: Props) {
             ))}
           </ul>
         </section>
-        <section className="mt-20 border-t border-slate-300 pt-10">
+        {slug === "reliability" ? (
+          <section className="mt-16 border-t border-slate-300 pt-10" aria-labelledby="role-results-title">
+            <p className="journal-label">CV-reported role results</p>
+            <h2 id="role-results-title" className="mt-3 text-3xl font-black text-slate-950">Results with their scope attached.</h2>
+            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-700">Each figure links to its reported contribution, implementation status and measurement limitations. Fictional worked examples explain the arithmetic separately from company results.</p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              {(["repeat-failures", "pm-changes", "annual-efficiency", "overdue-actions"] as ReliabilityResultId[]).map((id) => {
+                const result = reliabilityResults[id];
+                const projectSlug = id === "overdue-actions" ? "cbm-pm-route-improvement" : "maintenance-item-life-data-pipeline";
+                return <Link key={id} href={`/projects/${projectSlug}#result-${id}`} className="rounded-xl border border-slate-300 bg-white p-5 transition hover:border-orange-700"><span className="text-2xl font-bold text-orange-800">{result.value}</span><h3 className="mt-2 text-sm font-bold text-slate-950">{result.title}</h3><p className="mt-3 text-xs leading-relaxed text-slate-500">{id === "annual-efficiency" ? "Potential estimate · not realised savings" : id === "pm-changes" ? "Recommended changes · implementation tracked separately" : "Candidate-reported outcome · inspect measurement scope"}</p><span className="mt-4 inline-block text-sm font-bold text-slate-800">Read the scope note →</span></Link>;
+              })}
+            </div>
+          </section>
+        ) : null}
+        <section id="role-case-studies" className="mt-20 scroll-mt-24 border-t border-slate-300 pt-10">
           <h2 className="text-3xl font-black text-slate-950">
-            The evidence behind those claims
+            {slug === "reliability" ? "Two case studies to start with." : "The work behind the methods"}
           </h2>
           <p className="mt-4 max-w-3xl text-slate-700">
-            Open any case study for context, role and ownership, constraints,
-            methodology, verification and results. Professional details are
-            restricted to public-safe descriptions; academic team work is
-            explicitly labelled.
+            {slug === "reliability" ? "One follows SAP notification history into a life-data model; the other follows condition-monitoring findings into maintenance actions. Both distinguish candidate-reported work from illustrative public examples." : "Open a case study for context, role and ownership, methods, checks and results. Professional summaries and original academic team work are identified separately."}
           </p>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {items.map((item) => (
               <ProjectCard key={item.slug} project={item} />
             ))}
           </div>
+          {slug === "reliability" ? <div className="mt-7 border-t border-slate-200 pt-5"><h3 className="text-sm font-bold text-slate-950">More reliability work</h3><div className="mt-3 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-orange-800"><Link href="/projects/dozer-fleet-rcm" className="underline underline-offset-4">Dozer RCM decision worksheet →</Link><Link href="/projects/component-life-economics" className="underline underline-offset-4">Component-life economics →</Link><Link href="/projects/maintenance-data-standardisation" className="underline underline-offset-4">Maintenance coding →</Link><Link href="/projects/oem-support-assessment" className="underline underline-offset-4">OEM support assessment →</Link></div></div> : null}
         </section>
         {slug === "reliability" ? (
           <section className="mt-16 rounded-3xl bg-slate-950 p-7 text-white sm:p-10">
@@ -169,10 +192,9 @@ export default async function RecruiterRolePage({ params }: Props) {
             A useful conversation starts with a real engineering problem.
           </h2>
           <p className="mt-4 max-w-3xl text-orange-50">
-            Available for graduate and early-career opportunities following my
-            expected April 2027 graduation. I am preparing to relocate to the
-            UK; work-authorisation and start-date details can be confirmed
-            directly.
+            Open to graduate and early-career engineering opportunities in Canada
+            and the UK. Contact me to discuss the equipment, maintenance problem
+            or engineering work your team needs help with.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a

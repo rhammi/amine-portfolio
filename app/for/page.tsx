@@ -6,7 +6,7 @@ import { recruiterPaths } from "@/data/recruiter-paths";
 
 export const metadata: Metadata = {
   title:"For Engineering Recruiters",
-  description:"Three focused paths through Amine Rhammi's verified reliability, mechanical and mechatronics engineering evidence.",
+  description:"Three focused paths through Amine Rhammi's reliability, mechanical and mechatronics work, with professional summaries and original academic project evidence.",
   alternates:{canonical:"/for"}
 };
 
@@ -32,7 +32,7 @@ export default function ForEmployersPage() {
       </div>
       <div className="mt-12 rounded-3xl bg-slate-100 p-7 sm:p-10">
         <h2 className="text-2xl font-black text-slate-950">What is common to all three?</h2>
-        <p className="mt-4 max-w-4xl leading-relaxed text-slate-700">My industrial placements taught me to respect field constraints, maintenance teams and the limits of available evidence. My university work adds the control, sensing and modelling side. I am seeking graduate or early-career work from 2027 and can discuss location, start date and current work-authorisation arrangements directly.</p>
+        <p className="mt-4 max-w-4xl leading-relaxed text-slate-700">My industrial placements taught me to respect field constraints, maintenance teams and the limits of available evidence. My university work adds the control, sensing and modelling side. I am open to graduate and early-career engineering opportunities in Canada and the UK.</p>
         <div className="mt-7 flex flex-wrap gap-3">
           <a href="mailto:aminecana@hotmail.com?subject=Engineering%20opportunities" className="rounded-full bg-orange-700 px-5 py-3 text-sm font-extrabold text-white hover:bg-orange-800">Email Amine</a>
           <a href="/resume.pdf" download="Amine_Rhammi_Engineering_CV.pdf" className="rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-extrabold text-slate-950">Download CV</a>

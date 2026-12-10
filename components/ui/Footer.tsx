@@ -6,7 +6,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:px-8 md:grid-cols-[1fr_auto] md:items-end">
         <div>
           <p className="font-extrabold text-slate-950">Amine Rhammi</p>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-600">Mechanical engineering graduate candidate working across reliability, mechanical systems and mechatronics. Based in Canada; open to Canadian and UK early-career opportunities.</p>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-600">Mechanical engineering student focused on reliability, maintenance and mechanical systems, with a mechatronics foundation. Open to opportunities in Canada and the UK.</p>
         </div>
         <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-slate-700">
           <Link href="/lifesaving" className="hover:text-orange-700">Leadership & safety</Link>

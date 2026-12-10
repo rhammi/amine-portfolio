@@ -8,6 +8,10 @@ import Navbar from "@/components/ui/Navbar";
 import { disciplineLabels, projects } from "@/data/projects";
 import ProjectInsights from "@/components/ui/ProjectInsights";
 import VisualCredit from "@/components/ui/VisualCredit";
+import ReliabilityCasework from "@/components/ui/ReliabilityCasework";
+import { projectReading } from "@/data/project-reading";
+import MaintenanceLifePipeline from "@/components/ui/MaintenanceLifePipeline";
+import ResultEvidence from "@/components/ui/ResultEvidence";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -34,6 +38,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   if (!project && slug === "stm32-interrupt-control")
     redirect("/projects/tracked-vehicle-dual-mcu-control");
   if (!project) notFound();
+  const reading = projectReading[project.slug];
+  const stage = reading?.stage ?? project.status;
 
   const galleryOffset = project.gallery?.length ? 1 : 0;
   const methodNumber = formatSectionNumber(4 + galleryOffset);
@@ -77,7 +83,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     : "rounded-full bg-emerald-500/20 px-3 py-1 text-sm font-bold text-emerald-200"
                 }
               >
-                {project.status}
+                {stage}
               </span>
               {project.disciplines.map((discipline) => (
                 <Link
@@ -129,7 +135,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             aria-labelledby="quick-read-title"
           >
             <p className="journal-label">
-              Two-minute overview / {project.status}
+              Two-minute overview / {stage}
             </p>
             <h2
               id="quick-read-title"
@@ -143,12 +149,12 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 <dd className="mt-2 text-slate-700">{project.ownership}</dd>
               </div>
               <div className="py-4">
-                <dt className="font-bold text-slate-950">The key decision</dt>
+                <dt className="font-bold text-slate-950">{reading?.decisionTitle ?? "The key decision"}</dt>
                 <dd className="mt-2 text-slate-700">{project.judgement}</dd>
               </div>
               <div className="py-4">
                 <dt className="font-bold text-slate-950">
-                  What the work supports
+                  {reading?.outcomeTitle ?? "What the work supports"}
                 </dt>
                 <dd className="mt-2 text-slate-700">{project.outcome[0]}</dd>
               </div>
@@ -159,6 +165,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               </p>
             ) : null}
           </section>
+          {project.slug === "maintenance-item-life-data-pipeline" ? <MaintenanceLifePipeline /> : null}
+          <ReliabilityCasework slug={project.slug} />
+          {project.slug === "maintenance-item-life-data-pipeline" ? <ResultEvidence ids={["repeat-failures", "pm-changes", "annual-efficiency"]} roleLevel /> : null}
+          {project.slug === "cbm-pm-route-improvement" ? <ResultEvidence ids={["overdue-actions"]} /> : null}
+          {project.slug === "dozer-fleet-rcm" ? <p className="text-sm leading-relaxed text-slate-600">The broader placement results in the CV have a separate <Link href="/projects/maintenance-item-life-data-pipeline#reported-results" className="font-semibold text-orange-800 underline underline-offset-4">scope and measurement note</Link>. They are not presented as outcomes of the 36-dozer study alone.</p> : null}
           <ProjectInsights slug={project.slug} />
           {project.gallery?.length ? (
             <section aria-labelledby="visual-evidence-title">
@@ -190,8 +201,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 Read the full engineering investigation
               </span>
               <span className="mt-2 block text-sm font-normal text-slate-600">
-                Requirements, original evidence, method, verification and
-                limitations
+                {project.source === "Professional" ? "Study context, reported methods, checks and limitations" : "Requirements, original evidence, method, verification and limitations"}
               </span>
             </summary>
             <div className="mt-8 space-y-12">
@@ -321,14 +331,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
               <CaseSection
                 number={judgementNumber}
-                title="Engineering judgement"
+                title={reading?.decisionTitle ?? "Engineering judgement"}
               >
                 <blockquote className="border-l-4 border-orange-500 bg-orange-50 px-5 py-4 text-lg font-semibold leading-relaxed text-slate-900">
                   {project.judgement}
                 </blockquote>
               </CaseSection>
 
-              <CaseSection number={verificationNumber} title="Verification">
+              <CaseSection number={verificationNumber} title={reading?.validationTitle ?? (project.source === "Professional" ? "Checks reported in the study" : "Verification")}>
                 <BulletList items={project.verification} />
               </CaseSection>
 
@@ -404,22 +414,15 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 </p>
               </CaseSection>
 
-              {project.confidentiality ? (
-                <aside className="rounded-3xl border border-amber-200 bg-amber-50 p-6 text-sm leading-relaxed text-amber-950">
-                  <strong>Evidence boundary:</strong> {project.confidentiality}
-                </aside>
-              ) : null}
             </div>
           </details>
           <section className="border-t border-slate-300 pt-6">
             <p className="journal-label">Technical discussion</p>
             <h2 className="mt-3 text-2xl font-bold text-slate-950">
-              What would you challenge first?
+              {reading?.discussionTitle ?? "What would you challenge first?"}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-700">
-              Which assumption would you verify on the physical system? What
-              evidence would change the selected approach? I would be happy to
-              discuss the reasoning and my contribution in an interview.
+              {reading?.discussion ?? "Which assumption would you verify on the physical system? What evidence would change the selected approach? I would be happy to discuss the reasoning and my contribution in an interview."}
             </p>
             <a
               href={`mailto:aminecana@hotmail.com?subject=${encodeURIComponent("Engineering discussion: " + project.title)}`}

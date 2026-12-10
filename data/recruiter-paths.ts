@@ -16,22 +16,22 @@ export const recruiterPaths: RecruiterPath[] = [
   {
     slug: "reliability",
     eyebrow: "Reliability · Maintenance · Asset performance",
-    title: "From failure records to maintenance decisions.",
+    title: "Graduate reliability & maintenance engineering.",
     audience: "For reliability managers, maintenance teams and asset-integrity recruiters",
-    proposition: "A mechanical engineering graduate candidate who has worked with real equipment histories, component lives, maintenance systems and the people responsible for keeping industrial assets running.",
-    question: "What makes the analysis worth trusting?",
-    answer: "The work begins with defining failures and checking the maintenance evidence. A curve or dashboard becomes useful only after the assumptions, coding and physical context are understood.",
+    proposition: "Final-year mechanical engineering student with six industrial placements. I connect equipment behaviour, SAP maintenance histories and failure analysis to practical maintenance decisions.",
+    question: "Which problems can I help investigate?",
+    answer: "Recurring equipment faults, high-MTTR downtime events, incomplete maintenance histories, task effectiveness and component replacement decisions. My approach links field context with clearly defined events, engineering analysis and actions a maintenance team can review.",
     strengths: [
       {label:"Field-to-data experience",detail:"Heavy mobile equipment, pumps, conveyors and operating-plant maintenance across six university placements."},
       {label:"Failure analysis",detail:"RCM, FMECA, bad-actor reviews, Weibull MLE with failed and right-censored records."},
       {label:"Practical delivery",detail:"SAP PM, Python, SQL/Databricks, Excel and engineering outputs for maintenance reviews."}
     ],
     evidence: [
-      "Studied a 36-unit D11 dozer fleet to separate undercarriage cost concentration from wider repair activity and prioritise follow-up.",
-      "Led a cross-functional maintenance-data Kaizen workstream that consolidated more than 500 symptom codes into 95 standardised categories.",
-      "Reviewed failure and suspended/replacement histories for component-life modelling rather than treating every change-out as a breakdown."
+      "Linked maintenance coding and high-MTTR drivers to maintenance-item SAP notifications, applied defined failure/suspension rules, and ran Weibull MLE.",
+      "Connected weekly condition reviews and corrective-action follow-up with PM and lubrication-route review at Kruger.",
+      "Used a 36-unit D11 fleet comparison to prioritise follow-up; the worked RCM example explains how a cost signal becomes a task-selection question."
     ],
-    projectSlugs:["dozer-fleet-rcm","component-life-economics","maintenance-data-standardisation","cbm-pm-route-improvement"],
+    projectSlugs:["maintenance-item-life-data-pipeline","cbm-pm-route-improvement"],
     closing:"Explore a transparent, fictional maintenance-strategy model in the Reliability Evidence Lab. It is separate from confidential employer data."
   },
   {
