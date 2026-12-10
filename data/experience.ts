@@ -37,6 +37,7 @@ export const experience: ExperienceItem[] = [
     ],
     methods: ["SAP PM", "RCM", "FMEA/FMECA", "Weibull MLE", "Python / PySpark", "Databricks", "Power BI", "JMP Pro"],
     linkedProjects: [
+      { label: "SAP notifications to life data", href: "/projects/maintenance-item-life-data-pipeline" },
       { label: "Dozer fleet RCM", href: "/projects/dozer-fleet-rcm" },
       { label: "Data standardisation", href: "/projects/maintenance-data-standardisation" },
       { label: "Component life economics", href: "/projects/component-life-economics" },
