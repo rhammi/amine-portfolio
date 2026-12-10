@@ -211,12 +211,10 @@ export default function Home() {
               Contact details
             </Link>
             <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noreferrer"
+              href="/resume.pdf" download="Amine_Rhammi_Engineering_CV.pdf"
               className="journal-button border border-white/40 hover:bg-white/10"
             >
-              View CV
+              Download CV
             </a>
           </div>
         </section>

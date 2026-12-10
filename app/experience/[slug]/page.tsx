@@ -50,7 +50,7 @@ export default async function ExperienceDetailPage({ params }: PageProps) {
         </section>
 
         <section className="grid gap-8 border-b border-slate-300 py-12 lg:grid-cols-[.55fr_1.45fr]">
-          <h2 className="text-3xl font-black tracking-tight text-slate-950">Selected evidence</h2>
+          <h2 className="text-3xl font-black tracking-tight text-slate-950">Responsibilities & impact</h2>
           <ul className="grid gap-4">
             {item.highlights.map((highlight, index) => <li key={highlight} className="grid grid-cols-[2.5rem_1fr] rounded-2xl border border-slate-200 bg-white p-5"><span className="font-mono text-xs font-bold text-orange-700">{String(index + 1).padStart(2, "0")}</span><p className="text-sm leading-relaxed text-slate-700">{highlight}</p></li>)}
           </ul>

@@ -17,7 +17,7 @@ export default function ResumePage() {
         <h1 className="mt-4 text-5xl font-black tracking-tight text-slate-950">Amine Rhammi — CV</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-700">Mechanical engineering graduate candidate with six industrial placements across reliability, maintenance, mechanical design and asset-intensive operations.</p>
         <div className="mt-8">
-          <a href="/resume.pdf" download target="_blank" rel="noreferrer" className="inline-flex rounded-full bg-orange-700 px-5 py-3 text-sm font-extrabold text-white hover:bg-orange-800">Download CV (PDF)</a>
+          <a href="/resume.pdf" download="Amine_Rhammi_Engineering_CV.pdf" className="inline-flex rounded-full bg-orange-700 px-5 py-3 text-sm font-extrabold text-white hover:bg-orange-800">Download CV (PDF)</a>
         </div>
       </div>
       <Footer />

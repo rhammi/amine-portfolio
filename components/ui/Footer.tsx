@@ -12,7 +12,7 @@ export default function Footer() {
           <Link href="/lifesaving" className="hover:text-orange-700">Leadership & safety</Link>
           <a href="mailto:aminecana@hotmail.com" className="hover:text-orange-700">Email</a>
           <a href="https://www.linkedin.com/in/amine-rhammi-392376b9/" target="_blank" rel="noreferrer" className="hover:text-orange-700">LinkedIn</a>
-          <a href="/resume.pdf" target="_blank" rel="noreferrer" className="hover:text-orange-700">CV</a>
+          <a href="/resume.pdf" download="Amine_Rhammi_Engineering_CV.pdf" className="hover:text-orange-700">Download CV</a>
         </div>
       </div>
       <div className="border-t border-slate-100 py-5 text-center text-xs text-slate-500">© {new Date().getFullYear()} Amine Rhammi</div>

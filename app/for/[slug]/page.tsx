@@ -185,12 +185,10 @@ export default async function RecruiterRolePage({ params }: Props) {
               Contact me
             </a>
             <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noreferrer"
+              href="/resume.pdf" download="Amine_Rhammi_Engineering_CV.pdf"
               className="rounded-full border border-white/60 px-5 py-3 text-sm font-bold text-white"
             >
-              View CV
+              Download CV
             </a>
           </div>
         </section>

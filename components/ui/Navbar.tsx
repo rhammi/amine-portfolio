@@ -87,12 +87,10 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2">
           <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noreferrer"
+            href="/resume.pdf" download="Amine_Rhammi_Engineering_CV.pdf"
             className="hidden rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-950 hover:border-slate-950 sm:inline-flex"
           >
-            View CV
+            Download CV
           </a>
           <button
             type="button"
@@ -130,12 +128,10 @@ export default function Navbar() {
               </Link>
             ))}
             <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noreferrer"
+              href="/resume.pdf" download="Amine_Rhammi_Engineering_CV.pdf"
               className="mt-2 rounded-lg bg-slate-950 px-3 py-2 text-center font-bold text-white"
             >
-              View CV
+              Download CV
             </a>
           </nav>
         </div>

@@ -54,12 +54,10 @@ export default function HeroHeader() {
               Explore my engineering work <span aria-hidden="true">↓</span>
             </a>
             <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noreferrer"
+              href="/resume.pdf" download="Amine_Rhammi_Engineering_CV.pdf"
               className="journal-button border border-white/40 text-white hover:bg-white/10"
             >
-              View CV <span aria-hidden="true">↗</span>
+              Download CV <span aria-hidden="true">↓</span>
             </a>
           </div>
         </div>

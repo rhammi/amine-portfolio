@@ -26,9 +26,9 @@ export default function ExperiencePage() {
               <span aria-hidden="true" className="text-slate-300">·</span>
               <span className="text-[#ed1b24]">ExxonMobil</span>
             </p>
-            <p className="mt-5 text-sm font-extrabold uppercase tracking-[0.18em] text-orange-400">Six industrial placements · Three years</p>
+            <p className="mt-5 text-sm font-extrabold uppercase tracking-[0.18em] text-orange-400">Six industrial placements · During university studies</p>
             <h1 className="mt-3 text-4xl font-black tracking-[-0.04em] sm:text-[2.65rem] sm:leading-[1.04]">Engineering experience shaped by operating assets.</h1>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">Mining, fuel-terminal, pulp-and-paper, metallurgical and manufacturing environments have taught me to connect analysis with the people, interfaces and constraints that make equipment work.</p>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">Six fixed-term student placements across mining, refining, pulp and paper, metallurgy and manufacturing. From process monitoring and maintenance planning to mechanical design and heavy-equipment reliability, I connect field evidence and engineering analysis with safer work, fewer failures and better use of maintenance resources.</p>
             <a href="#exxonmobil-training" className="mt-5 inline-flex rounded-full border border-white/25 px-4 py-2.5 text-sm font-extrabold text-white transition hover:border-orange-400 hover:text-orange-300">
               View ExxonMobil training <span className="ml-2" aria-hidden="true">↓</span>
             </a>
