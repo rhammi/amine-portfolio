@@ -10,7 +10,7 @@ const links = [
   { href: "/projects", label: "Projects" },
   { href: "/for", label: "For Teams" },
   { href: "/lab/machinery", label: "Machinery Lab" },
-  { href: "/lab/reliability", label: "Evidence Lab" },
+  { href: "/lab/reliability", label: "Reliability Lab" },
   { href: "/education", label: "Education" },
   { href: "/lifesaving", label: "Lifesaving" },
   { href: "/about", label: "About" },

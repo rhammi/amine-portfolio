@@ -171,7 +171,7 @@ export default async function RecruiterRolePage({ params }: Props) {
               Interactive engineering model
             </p>
             <h2 className="section-title mt-4 font-bold">
-              Reliability Evidence Lab
+              Reliability Lab
             </h2>
             <p className="mt-4 max-w-3xl leading-relaxed text-slate-300">
               {path.closing}

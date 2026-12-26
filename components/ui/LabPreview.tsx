@@ -36,7 +36,7 @@ export default function LabPreview() {
           href="/lab/reliability"
           className="journal-button journal-button-accent mt-6"
         >
-          Enter the Reliability Evidence Lab ↗
+          Enter the Reliability Lab ↗
         </Link>
       </div>
       <div className="min-w-0 rounded-lg border border-white/20 bg-white/[.04] p-4 sm:p-5">

@@ -813,7 +813,7 @@ export default function Workbench() {
       <aside className="ml-dir" aria-label="Machinery calculators">
         <Directory tool={tool} stars={stars} close={select} />
         <Link href="/lab/reliability">
-          Weibull Evidence Lab <ArrowUpRight />
+          Reliability Lab <ArrowUpRight />
         </Link>
       </aside>
       <div className="ml-mobile">

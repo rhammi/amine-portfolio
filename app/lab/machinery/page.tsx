@@ -66,7 +66,7 @@ export default function MachineryLab() {
           <div>
             <p className="journal-label">Related work</p>
             <Link href="/lab/reliability">
-              Explore the Weibull reliability study →
+              Explore the Reliability Lab →
             </Link>
             <Link href="/projects/cbm-pm-route-improvement">
               Condition monitoring and maintenance routes →
