@@ -32,7 +32,7 @@ export const recruiterPaths: RecruiterPath[] = [
       "Used a 36-unit D11 fleet comparison to prioritise follow-up; the worked RCM example explains how a cost signal becomes a task-selection question."
     ],
     projectSlugs:["maintenance-item-life-data-pipeline","cbm-pm-route-improvement"],
-    closing:"Explore a transparent, fictional maintenance-strategy model in the Reliability Evidence Lab. It is separate from confidential employer data."
+    closing:"Explore a transparent, fictional maintenance-strategy model in the Reliability Lab. It is separate from confidential employer data."
   },
   {
     slug:"mechanical",

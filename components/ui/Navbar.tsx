@@ -9,7 +9,8 @@ const links = [
   { href: "/experience", label: "Experience" },
   { href: "/projects", label: "Projects" },
   { href: "/for", label: "For Teams" },
-  { href: "/lab/reliability", label: "Evidence Lab" },
+  { href: "/lab/machinery", label: "Machinery Lab" },
+  { href: "/lab/reliability", label: "Reliability Lab" },
   { href: "/education", label: "Education" },
   { href: "/lifesaving", label: "Lifesaving" },
   { href: "/about", label: "About" },
@@ -25,7 +26,7 @@ export default function Navbar() {
       if (!navRef.current?.contains(event.target as Node)) setMobileOpen(false);
     }
     function handleKey(event: KeyboardEvent) {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && mobileOpen) {
         setMobileOpen(false);
         navRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
       }
@@ -36,7 +37,7 @@ export default function Navbar() {
       document.removeEventListener("click", handleClick);
       document.removeEventListener("keydown", handleKey);
     };
-  }, []);
+  }, [mobileOpen]);
 
   return (
     <header
@@ -62,7 +63,7 @@ export default function Navbar() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-0.5 text-sm font-semibold text-slate-700 xl:flex"
+          className="hidden items-center gap-0.5 text-[13px] font-semibold text-slate-700 xl:flex"
         >
           {links.map((link) => {
             const active =
@@ -75,8 +76,8 @@ export default function Navbar() {
                 href={link.href}
                 className={
                   active
-                    ? "inline-flex min-h-11 items-center rounded-md bg-slate-950 px-3 py-2 text-white"
-                    : "inline-flex min-h-11 items-center rounded-md px-3 py-2 hover:bg-slate-100 hover:text-slate-950"
+                    ? "inline-flex min-h-11 items-center rounded-md bg-slate-950 px-2.5 py-2 text-white"
+                    : "inline-flex min-h-11 items-center rounded-md px-2.5 py-2 hover:bg-slate-100 hover:text-slate-950"
                 }
               >
                 {link.label}

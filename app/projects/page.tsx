@@ -98,6 +98,7 @@ export default function ProjectsPage() {
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-700">Field investigations, maintenance decisions, mechanical design and working prototypes. Start with three selected cases or explore a discipline.</p>
           <nav aria-label="Project disciplines" className="mt-6 flex flex-wrap items-center gap-3">
             {groups.map((group) => <a key={group.slug} href={"#" + group.slug} className="inline-flex min-h-11 items-center rounded-full border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-800 hover:border-orange-700 hover:text-orange-800">{group.slug.charAt(0).toUpperCase() + group.slug.slice(1)}</a>)}
+            <Link href="/lab/machinery" className="inline-flex min-h-11 items-center text-sm font-semibold text-orange-800 underline underline-offset-4">Rotating Equipment Lab →</Link>
             <a href="#engineering-thinking" className="inline-flex min-h-11 items-center text-sm font-semibold text-orange-800 underline underline-offset-4">Method ↓</a>
           </nav>
         </div>

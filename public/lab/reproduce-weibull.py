@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce the Reliability Evidence Lab with fictional component observations.
+"""Reproduce the Reliability Lab with fictional component observations.
 
 Only Python's standard library is required. This demonstration is not an
 analysis of actual industrial equipment and does not validate a Weibull fit.
