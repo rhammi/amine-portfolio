@@ -16,6 +16,7 @@ export default function ReliabilityEvidenceLabPage() {
     <header className="bg-slate-950 text-white">
       <div className="mx-auto max-w-[1200px] px-5 py-14 sm:px-8 sm:py-20">
         <Link href="/for/reliability" className="text-sm font-bold text-slate-300 hover:text-white">← Reliability engineering entry point</Link>
+        <Link href="/lab/machinery" className="ml-0 mt-4 block text-sm font-bold text-orange-200 hover:text-white sm:ml-6 sm:mt-0 sm:inline-block">Rotating Equipment Lab →</Link>
         <p className="mt-9 text-xs font-bold uppercase tracking-[0.18em] text-orange-400">A technical demonstration, not an employer case study</p>
         <h1 className="page-title mt-4 max-w-5xl font-bold tracking-[-0.04em]">Reliability Evidence Lab</h1>
         <p className="mt-6 max-w-4xl text-xl leading-relaxed text-slate-300">When does replacing a component before failure make engineering and economic sense? Inspect fictional failure histories, review a right-censored Weibull model and change the maintenance-cost assumptions yourself.</p>

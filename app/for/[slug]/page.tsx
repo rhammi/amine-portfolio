@@ -188,6 +188,9 @@ export default async function RecruiterRolePage({ params }: Props) {
             {path.closing}
           </p>
         )}
+        <Link className="mt-7 inline-block text-sm font-bold text-orange-800 underline underline-offset-4" href={slug === "mechatronics" ? "/lab/machinery#pid" : slug === "mechanical" ? "/lab/machinery#operating-point" : "/lab/machinery#clearance"}>
+          {slug === "mechatronics" ? "Simulate a PID response" : slug === "mechanical" ? "Find a pump operating point" : "Explore a clearance wear trend"} in the Rotating Equipment Lab →
+        </Link>
         <section className="mt-16 rounded-xl bg-orange-700 p-7 text-white sm:p-10">
           <h2 className="section-title font-bold">
             A useful conversation starts with a real engineering problem.

@@ -70,6 +70,23 @@ export default function Home() {
           </div>
           <EvidenceShelf projects={selected} />
         </section>
+        <section className="mb-10 flex flex-wrap items-center justify-between gap-5 rounded-xl border border-slate-300 bg-white p-6 sm:p-8" aria-labelledby="machinery-title">
+          <div>
+            <p className="journal-label">Interactive calculations</p>
+            <h2 className="section-title mt-2" id="machinery-title">Rotating Equipment Lab</h2>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600">
+              Trace a change in clearance, check a seal pressure margin or compare
+              two pump speeds. Each example shows the calculation and its limits.
+            </p>
+          </div>
+          <div>
+            <Link className="journal-button journal-button-accent" href="/lab/machinery">Explore the calculators →</Link>
+            <div className="mt-3 flex flex-wrap gap-4 text-sm font-bold text-orange-800">
+              <Link href="/lab/machinery#balance">Rotor balancing ↗</Link>
+              <Link href="/lab/machinery#belt">Fin-fan belts ↗</Link>
+            </div>
+          </div>
+        </section>
         <EngineeringPathways />
         <ArtefactStrip />
         <LabPreview />
