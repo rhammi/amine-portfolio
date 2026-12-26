@@ -4,7 +4,6 @@
   --copper: #a94216;
   --teal: #106466;
   --pale: #f2f7fa;
-  --linegap: 22px;
 }
 .ml-wrap {
   width: min(1240px, 93%);
@@ -222,6 +221,8 @@
   color: #953c14;
   padding: 16px 19px;
 }
+.ml-mobile-output,
+.ml-return,
 .ml-mobile,
 .ml-dialog:not([open]) {
   display: none;
@@ -792,9 +793,52 @@
     display: block;
   }
   .ml-head .journal-label {
-    line-height: 36px;
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    line-height: 1.45;
     padding-right: 136px;
   }
+  .ml-inputs,
+  .ml-results {
+    scroll-margin: 78px;
+  }
+  .ml-mobile-output,
+  .ml-return,
+  .ml-mobile-output span:last-child {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ml-mobile-output {
+    width: 100%;
+    background: #14243a;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #e1ecf3;
+    justify-content: space-between;
+    padding: 11px 13px;
+    text-align: left;
+    margin: 2px 0 8px;
+  }
+  .ml-mobile-output strong {
+    display: block;
+    color: #ffbe90;
+    font-size: 17px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .ml-mobile-output span:last-child {
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+  .ml-return {
+    font-weight: bold;
+    color: #963e19;
+    min-height: 44px;
+    margin: 6px 0 -12px auto;
+  }
+
   .ml-actions {
     position: absolute;
     top: 13px;

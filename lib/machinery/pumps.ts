@@ -356,6 +356,12 @@ export const pumpTools: Tool[] = [
       "Ideal L/min = rpm × cm³/rev / 1,000. Delivered = ideal × ηᵥ. Hydraulic kW = bar × L/min / 600.",
     limits:
       "Constant slip fraction at a single condition, no pulsation or compressibility. This does not size or set a relief device.",
+    sources: [
+      [
+        "Bosch Rexroth · Gear pump displacement and flow data",
+        "https://apps.boschrexroth.com/products/compact-hydraulics/ch-catalog/pdf/RE18306-02_gruppo%201_nlo.pdf#page=74",
+      ],
+    ],
   },
   {
     id: "head-test",

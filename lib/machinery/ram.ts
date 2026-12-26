@@ -40,7 +40,7 @@ const constant =
   "Independent items with constant failure rates, no repair during the mission and no shared failure modes.";
 const integer = (n: number) => {
   if (!Number.isInteger(n))
-    throw new Error("Enter whole numbers for item and event counts.");
+    throw new Error("Enter a whole number for counts or complete years.");
 };
 function poissonTail(x: number, k: number) {
   // Sum the smaller tail directly for rare stock-outs.
@@ -362,7 +362,7 @@ export const ramTools: Tool[] = [
       "Estimate how long the ready backlog takes to clear as new jobs arrive.",
     fields: [
       f("load", "Ready backlog", "person·h", 720, 0, 1e8, 10),
-      f("capacity", "Weekly productive capacity", "person·h", 300),
+      f("capacity", "Weekly productive capacity", "person·h", 300, 0.001),
       f("incoming", "Weekly new labour", "person·h", 210),
     ],
     evaluate: ({ load, capacity, incoming }) => {
@@ -370,7 +370,7 @@ export const ramTools: Tool[] = [
       return {
         metrics: [
           m("Static backlog", load / capacity, "weeks"),
-          m("Net capacity", net, "h/week"),
+          m("Net capacity", net, "person·h/week"),
           ...(net > 0 ? [m("Time to clear", load / net, "weeks")] : []),
         ],
         note:

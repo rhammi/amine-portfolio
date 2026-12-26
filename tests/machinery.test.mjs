@@ -169,6 +169,10 @@ test("RAM limits, active redundancy and the cold standby model", () => {
 });
 test("workload and downtime scenarios use correct denominators and boundaries", () => {
   near(values("backlog")[2], 8);
+  assert.match(
+    trial("backlog", { capacity: 0 }).error,
+    /Weekly productive capacity/,
+  );
   assert.equal(values("backlog", { incoming: 301 }).length, 2);
   near(values("outage")[0], 22.4);
   near(values("downtime", { repair: 0 })[1], 100);

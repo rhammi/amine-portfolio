@@ -9,6 +9,8 @@ import {
   BookmarkCheck,
   ChartNoAxesCombined,
   ChevronDown,
+  ArrowDown,
+  ArrowUp,
   ChevronRight,
   CircleAlert,
   FileDown,
@@ -146,9 +148,13 @@ function Directory({
 }) {
   const [query, setQuery] = useState("");
   const [favourites, setFavourites] = useState(false);
-  const [expanded, setExpanded] = useState(
-    tool.group === "Field checks" ? "Pumps" : tool.group,
-  );
+  const [manualGroup, setExpanded] = useState<{ id: string; value: string }>();
+  const expanded =
+    manualGroup?.id === tool.id
+      ? manualGroup.value
+      : tool.group === "Field checks"
+        ? "Pumps"
+        : tool.group;
   const matches = catalogue.filter((t) => {
     const text = normal(
       [
@@ -206,7 +212,9 @@ function Directory({
               ) : (
                 <button
                   aria-expanded={open}
-                  onClick={() => setExpanded(open ? "" : g)}
+                  onClick={() =>
+                    setExpanded({ id: tool.id, value: open ? "" : g })
+                  }
                   className="ml-group-btn"
                 >
                   {g}
@@ -292,6 +300,21 @@ function WorkArea({
   };
   const edited = tool.fields.some((f) => f.initial !== values[f.key]);
   const compare = pinned && data;
+  const firstMetric = data?.reading.metrics[0];
+  const resultRef = useRef<HTMLElement>(null);
+  const inputRef = useRef<HTMLElement>(null);
+  const scrollTo = (section: HTMLElement | null) => {
+    section?.focus({ preventScroll: true });
+    section?.scrollIntoView({ block: "start" });
+  };
+  const displayRows = (data?.reading.metrics ?? []).concat(
+    pinned?.reading.metrics.filter(
+      (m) =>
+        !data?.reading.metrics.some(
+          (k) => k.label === m.label && k.unit === m.unit,
+        ),
+    ) ?? [],
+  );
   async function restore(file?: File) {
     if (!file) return;
     try {
@@ -353,7 +376,28 @@ function WorkArea({
         </div>
       </div>
       <div className="ml-grid">
-        <section className="ml-inputs">
+        <section className="ml-inputs" ref={inputRef} tabIndex={-1}>
+          <button
+            className="ml-mobile-output"
+            onClick={() => scrollTo(resultRef.current)}
+            disabled={!firstMetric}
+          >
+            {firstMetric ? (
+              <>
+                <span>
+                  {firstMetric.label}
+                  <strong>
+                    {show(firstMetric)} {firstMetric.unit}
+                  </strong>
+                </span>
+                <span>
+                  {data?.reading.caution ? "Review" : "Results"} <ArrowDown />
+                </span>
+              </>
+            ) : (
+              <span>Check your inputs</span>
+            )}
+          </button>
           <h3 className="ml-section">
             <SlidersHorizontal /> Inputs{" "}
             <small>{edited ? "Edited case" : "Example"}</small>
@@ -417,6 +461,33 @@ function WorkArea({
                         max={range.max}
                         step="any"
                         value={range.value}
+                        aria-valuetext={range.value + " " + f.unit}
+                        onKeyDown={(e) => {
+                          if (
+                            ![
+                              "ArrowUp",
+                              "ArrowRight",
+                              "ArrowDown",
+                              "ArrowLeft",
+                            ].includes(e.key)
+                          )
+                            return;
+                          e.preventDefault();
+                          const delta = ["ArrowUp", "ArrowRight"].includes(
+                            e.key,
+                          )
+                            ? range.step
+                            : -range.step;
+                          update(
+                            f.key,
+                            String(
+                              +Math.max(
+                                range.min,
+                                Math.min(range.max, range.value + delta),
+                              ).toPrecision(10),
+                            ),
+                          );
+                        }}
                         onChange={(e) => {
                           const n = Number(e.target.value),
                             step = range.step;
@@ -459,7 +530,7 @@ function WorkArea({
             the equipment supplier.
           </p>
         </section>
-        <section className="ml-results">
+        <section className="ml-results" ref={resultRef} tabIndex={-1}>
           <div className="ml-section">
             <h3>Results</h3>
             <button
@@ -572,7 +643,8 @@ function WorkArea({
                               )}
                             </tr>
                           ))}
-                        {data.reading.metrics.map((m) => {
+                        {displayRows.map((m) => {
+                          const current = data.reading.metrics.includes(m);
                           const prev = pinned?.reading.metrics.find(
                             (k) => k.label === m.label && k.unit === m.unit,
                           );
@@ -581,7 +653,7 @@ function WorkArea({
                               <th>
                                 {m.label} {m.unit}
                               </th>
-                              <td>{show(m)}</td>
+                              <td>{current ? show(m) : "—"}</td>
                               {pinned && <td>{prev ? show(prev) : "—"}</td>}
                             </tr>
                           );
@@ -620,12 +692,21 @@ function WorkArea({
               Complete the inputs to see updated results.
             </p>
           )}
+          <button
+            className="ml-return"
+            onClick={() => scrollTo(inputRef.current)}
+          >
+            Back to inputs <ArrowUp />
+          </button>
         </section>
       </div>
       <div className="ml-bottom">
         <details className="ml-method">
           <summary>
-            <FolderOpen /> Method, limits &amp; references
+            <FolderOpen />{" "}
+            {tool.sources?.length
+              ? "Method, limits & references"
+              : "Method & limits"}
             <ChevronDown />
           </summary>
           <div>
